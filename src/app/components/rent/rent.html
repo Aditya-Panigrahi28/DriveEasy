@@ -1,0 +1,78 @@
+<section class="booking-page">
+  <div class="booking-shell">
+    <div class="booking-heading">
+      <span class="section-kicker">BOOK YOUR RIDE</span>
+      <h1>Rental Details</h1>
+      <p>Select your dates and confirm your booking.</p>
+    </div>
+
+    @if (error) { <p class="alert alert-error booking-error" role="alert">{{ error }}</p> }
+
+    <div class="booking-layout">
+      <aside class="selected-car-card" aria-label="Selected vehicle details">
+        <div class="selected-car-photo">
+          <img [src]="selectedCar?.imageUrl || '/assets/car-placeholder.svg'" [alt]="selectedCar ? selectedCar.name + ' vehicle photograph' : 'Vehicle placeholder'" (error)="onImageError($event)" loading="eager">
+        </div>
+        <div class="selected-car-info">
+          <span class="selected-car-type">{{ selectedCar?.type || 'Select a vehicle' }}</span>
+          <h2>{{ selectedCar?.name || 'Choose your car' }}</h2>
+          <p class="selected-car-specs">{{ selectedCar?.seats || '—' }} seats <span>•</span> {{ selectedCar?.fuel || '—' }} <span>•</span> {{ selectedCar?.transmission || '—' }}</p>
+          <div class="selected-car-rate"><strong>₹{{ (selectedCar?.pricePerDay || 0).toLocaleString('en-IN') }}</strong><span>/ day</span></div>
+          <div class="why-car">
+            <h3>Why choose this car?</h3>
+            <ul>
+              <li>Comfortable seating for your journey</li>
+              <li>Clear daily rate and trip estimate</li>
+              <li>Easy pickup and driver options</li>
+            </ul>
+          </div>
+          <a class="change-car-link" routerLink="/cars">← Change vehicle</a>
+        </div>
+      </aside>
+
+      <section class="booking-form-card">
+        <form (ngSubmit)="createBooking()">
+          <div class="form-section-title"><span>01</span><div><h2>Choose your dates</h2><p>Your rental period and pickup details</p></div></div>
+          <div class="date-fields">
+            <div class="field"><label for="start-date">Pickup Date</label><input id="start-date" type="date" name="startDate" [min]="minDate" [(ngModel)]="startDate" (ngModelChange)="calculateTotal()" required></div>
+            <div class="field"><label for="end-date">Return Date</label><input id="end-date" type="date" name="endDate" [min]="startDate || minDate" [(ngModel)]="endDate" (ngModelChange)="calculateTotal()" required></div>
+          </div>
+
+          <div class="form-section-title section-spaced"><span>02</span><div><h2>Pickup & driver option</h2><p>Choose how you want to start your trip</p></div></div>
+          <div class="booking-options-row">
+            <div class="field pickup-field">
+              <label for="pickup-type">Pickup Location</label>
+              <select id="pickup-type" name="pickupType" [(ngModel)]="pickupType" (ngModelChange)="calculateTotal()">
+                <option value="Self Pickup">Branch pickup</option>
+                <option value="Home Delivery">Home delivery (+₹{{ deliveryCharge }})</option>
+              </select>
+            </div>
+            <div class="field driver-field">
+              <span class="field-label">Driver Option</span>
+              <div class="driver-toggle" role="group" aria-label="Driver option">
+                <button type="button" [class.selected]="!selectedDriver" (click)="setDriverOption(false)">Self Drive</button>
+                <button type="button" [class.selected]="!!selectedDriver" [disabled]="drivers.length === 0" (click)="setDriverOption(true)">With Driver</button>
+              </div>
+            </div>
+          </div>
+          @if (pickupType === 'Self Pickup') {
+            <div class="field pickup-detail"><label for="branch">Choose pickup branch</label><select id="branch" name="selectedBranch" [(ngModel)]="selectedBranch"><option value="" disabled>Select a branch</option>@for (branch of branches; track branch) { <option [value]="branch">{{ branch }}</option> }</select></div>
+          } @else {
+            <div class="field pickup-detail"><label for="delivery-address">Delivery Address</label><textarea id="delivery-address" name="deliveryAddress" rows="2" maxlength="240" [(ngModel)]="deliveryAddress" placeholder="Building, street, area and city"></textarea></div>
+          }
+          @if (selectedDriver) { <p class="driver-note">Sample driver charge: ₹{{ driverChargePerDay.toLocaleString('en-IN') }} per day.</p> }
+
+          <div class="form-section-title section-spaced"><span>03</span><div><h2>Your contact details</h2><p>Used only for this local demo booking</p></div></div>
+          <div class="contact-fields">
+            <div class="field"><label for="customer-name">Full Name</label><input id="customer-name" type="text" name="customerName" [(ngModel)]="customerName" autocomplete="name" minlength="2" maxlength="80" placeholder="Enter your full name" required></div>
+            <div class="field"><label for="customer-phone">Mobile Number</label><input id="customer-phone" type="tel" name="customerPhone" [(ngModel)]="customerPhone" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
+          </div>
+
+          <div class="rental-days-note"><span class="info-mark">i</span><strong>Total Rental Days: {{ numberOfDays }} {{ numberOfDays === 1 ? 'day' : 'days' }}</strong><small>Return date is exclusive; 1 Jan to 3 Jan is charged as 2 days.</small></div>
+          <div class="booking-total-row"><div><span>Total Price</span><strong>₹{{ totalAmount.toLocaleString('en-IN') }}</strong></div><button class="btn btn-primary confirm-booking" type="submit" [disabled]="!selectedCar">Confirm Booking <span aria-hidden="true">→</span></button></div>
+          <p class="booking-demo-note">Demo only: no payment is collected. Rates, availability and refunds are illustrative and are not a live rental offer.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+</section>

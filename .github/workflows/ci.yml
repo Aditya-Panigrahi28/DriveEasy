@@ -1,0 +1,30 @@
+name: DriveEasy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install frontend dependencies
+        run: npm install
+      - name: Install API dependencies
+        run: npm --prefix server install
+      - name: Run automated checks
+        run: npm test
+      - name: Audit frontend dependencies
+        run: npm audit
+      - name: Audit API dependencies
+        run: npm --prefix server audit
+      - name: Build production application
+        run: npm run check

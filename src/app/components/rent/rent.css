@@ -1,0 +1,58 @@
+.booking-page{min-height:70vh;padding:35px 0 64px;background:#f5f7fb}
+.booking-shell{width:min(1260px,100%);margin:0 auto;padding:0 28px}
+.booking-heading{margin:0 0 22px}
+.booking-heading .section-kicker{display:block;margin:0 0 6px;color:#2878f0;font-size:11px;font-weight:850;letter-spacing:.15em}
+.booking-heading h1{margin:0 0 5px;color:#11213e;font-size:clamp(2rem,3.5vw,2.7rem);letter-spacing:-.045em}
+.booking-heading p{margin:0;color:#65758d;font-size:14px}
+.booking-error{margin-bottom:18px}
+.booking-layout{display:grid;grid-template-columns:minmax(265px,.78fr) minmax(0,1.75fr);align-items:start;gap:22px}
+.selected-car-card,.booking-form-card{overflow:hidden;border:1px solid #e1e8f1;border-radius:15px;background:#fff;box-shadow:0 8px 26px rgba(18,38,67,.055)}
+.selected-car-photo{height:210px;background:#e7edf5}
+.selected-car-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.selected-car-info{padding:19px 20px 20px}
+.selected-car-type{display:inline-block;margin:0 0 6px;color:#2878f0;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.selected-car-info h2{margin:0 0 5px;color:#142541;font-size:20px;letter-spacing:-.035em}
+.selected-car-specs{margin:0;color:#687890;font-size:12px}
+.selected-car-specs span{padding:0 4px;color:#a3adba}
+.selected-car-rate{display:flex;align-items:baseline;gap:5px;margin-top:14px;padding-bottom:15px;border-bottom:1px solid #edf0f5}
+.selected-car-rate strong{color:#122440;font-size:27px;letter-spacing:-.04em}
+.selected-car-rate span{color:#708097;font-size:12px}
+.why-car{padding:16px 0 14px}
+.why-car h3{margin:0 0 11px;color:#172945;font-size:14px}
+.why-car ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.why-car li{position:relative;padding-left:22px;color:#53647b;font-size:12px;line-height:1.5}
+.why-car li::before{content:'✓';position:absolute;left:0;top:0;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e3f8ea;color:#1a9a55;font-size:10px;font-weight:900}
+.change-car-link{display:inline-block;margin-top:7px;color:#246bd8;text-decoration:none;font-size:12px;font-weight:750}
+.change-car-link:hover{text-decoration:underline;text-underline-offset:3px}
+.booking-form-card{padding:24px 26px 20px}
+.form-section-title{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+.form-section-title>span{display:grid;place-items:center;flex:none;width:31px;height:31px;border-radius:9px;background:#eaf2ff;color:#2068d4;font-size:12px;font-weight:850}
+.form-section-title h2{margin:0 0 3px;color:#172945;font-size:16px;letter-spacing:-.02em}
+.form-section-title p{margin:0;color:#8390a2;font-size:11px}
+.section-spaced{margin-top:24px}
+.date-fields,.booking-options-row,.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{min-width:0;margin:0 0 13px}
+.field label,.field-label{display:block;margin:0 0 7px;color:#34445d;font-size:12px;font-weight:750}
+.field input,.field select,.field textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #dce4ef;border-radius:9px;background:#fff;color:#172844;font:inherit;font-size:12px;outline:0;transition:border-color .15s,box-shadow .15s}
+.field textarea{resize:vertical;min-height:64px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#4388ef;box-shadow:0 0 0 3px rgba(52,120,246,.11)}
+.driver-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:43px;padding:4px;border:1px solid #dce4ef;border-radius:9px;background:#f7f9fc}
+.driver-toggle button{border:0;border-radius:6px;background:transparent;color:#53647a;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
+.driver-toggle button.selected{background:#fff;color:#176cf0;box-shadow:0 2px 7px rgba(17,35,64,.1)}
+.driver-toggle button:disabled{opacity:.4;cursor:not-allowed}
+.pickup-detail{margin-top:0}
+.driver-note{margin:-3px 0 12px;color:#687890;font-size:11px}
+.rental-days-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 15px;padding:12px 14px;border:1px solid #f4d88c;border-radius:9px;background:#fff7dc;color:#77510a}
+.info-mark{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:#f3c65c;color:#fff;font-size:12px;font-weight:900;font-style:normal}
+.rental-days-note strong{font-size:12px}
+.rental-days-note small{margin-left:auto;color:#987a3c;font-size:10px}
+.booking-total-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:3px 0 0}
+.booking-total-row>div{display:flex;flex-direction:column;gap:1px}
+.booking-total-row>div span{color:#62728a;font-size:11px;font-weight:700}
+.booking-total-row>div strong{color:#10213e;font-size:25px;letter-spacing:-.04em}
+.confirm-booking{min-height:44px;padding:0 19px;border-radius:9px;font-size:12px;white-space:nowrap}
+.confirm-booking:disabled{opacity:.5;cursor:not-allowed}
+.booking-demo-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #edf0f5;color:#8995a6;font-size:10px;line-height:1.55}
+@media(max-width:900px){.booking-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);gap:14px}.booking-form-card{padding:20px}.selected-car-info{padding:16px}.date-fields,.booking-options-row,.contact-fields{grid-template-columns:1fr;gap:0}}
+@media(max-width:700px){.booking-page{padding:27px 0 48px}.booking-shell{padding:0 15px}.booking-layout{grid-template-columns:1fr}.selected-car-card{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr)}.selected-car-photo{height:100%;min-height:215px}.why-car{padding:12px 0}.booking-form-card{padding:19px 16px}.date-fields,.booking-options-row,.contact-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rental-days-note small{width:100%;margin-left:30px}}
+@media(max-width:460px){.selected-car-card{grid-template-columns:1fr}.selected-car-photo{height:190px;min-height:0}.date-fields,.booking-options-row,.contact-fields{grid-template-columns:1fr;gap:0}.booking-total-row{align-items:stretch;flex-direction:column}.confirm-booking{width:100%}.rental-days-note small{margin-left:0}}

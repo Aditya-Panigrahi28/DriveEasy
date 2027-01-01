@@ -1,0 +1,77 @@
+<section class="fleet-page">
+  <div class="fleet-shell">
+    <div class="fleet-heading-row">
+      <div>
+        <span class="section-kicker">OUR FLEET</span>
+        <h1>Browse Our Cars</h1>
+        <p>Find the perfect ride for your next trip.</p>
+      </div>
+      <label class="fleet-search">
+        <span class="sr-only">Search cars</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input type="search" name="searchText" [(ngModel)]="searchText" placeholder="Search cars..." autocomplete="off">
+      </label>
+    </div>
+
+    <div class="fleet-content">
+      <aside class="filter-panel" aria-label="Filter vehicles">
+        <div class="filter-title"><h2>Filters</h2><span>{{ activeFilterCount() }}</span></div>
+
+        <fieldset class="filter-group">
+          <legend>Filter by Type</legend>
+          @for (type of carTypes; track type) {
+            <label class="filter-option"><input type="checkbox" [checked]="selectedTypes.includes(type)" (change)="toggleType(type, $event)"><span>{{ type }}</span></label>
+          }
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Fuel Type</legend>
+          @for (fuel of fuelTypes; track fuel) {
+            <label class="filter-option"><input type="checkbox" [checked]="selectedFuels.includes(fuel)" (change)="toggleFuel(fuel, $event)"><span>{{ fuel }}</span></label>
+          }
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Transmission</legend>
+          @for (transmission of transmissionTypes; track transmission) {
+            <label class="filter-option"><input type="checkbox" [checked]="selectedTransmissions.includes(transmission)" (change)="toggleTransmission(transmission, $event)"><span>{{ transmission }}</span></label>
+          }
+        </fieldset>
+
+        <button class="btn btn-primary apply-filters" type="button" (click)="applyFilters()">Apply Filters</button>
+        <button class="clear-filters" type="button" (click)="clearFilters()">Clear All</button>
+      </aside>
+
+      <section class="fleet-results" aria-label="Vehicle results">
+        <div class="results-heading">
+          <div><strong>{{ filteredCars().length }} vehicles</strong><span> · {{ availableCount() }} listed as available</span></div>
+          <span class="result-note">Sample fleet · Daily rates in INR</span>
+        </div>
+
+        <div class="fleet-grid">
+          @for (car of filteredCars(); track car.id) {
+            <article class="fleet-card">
+              <div class="fleet-card-image">
+                <img [src]="car.imageUrl || '/assets/car-placeholder.svg'" [alt]="car.name + ' vehicle photograph'" (error)="onImageError($event)" loading="lazy" decoding="async">
+                <span class="availability" [class.unavailable]="!car.available">{{ car.available ? 'Listed' : 'Unavailable' }}</span>
+              </div>
+              <div class="fleet-card-body">
+                <h2>{{ car.name }}</h2>
+                <p class="fleet-specs">{{ car.seats }} seats <span>•</span> {{ car.fuel }} <span>•</span> {{ car.transmission }}</p>
+                <div class="fleet-card-bottom">
+                  <div class="fleet-price"><strong>₹{{ car.pricePerDay.toLocaleString('en-IN') }}</strong><span>/ day</span></div>
+                  <button class="btn btn-primary card-action" type="button" [disabled]="!car.available" (click)="bookCar(car)">View details <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (filteredCars().length === 0) {
+          <div class="no-results"><h2>No cars match those filters</h2><p>Try a different search or clear your filters.</p><button class="btn btn-light" type="button" (click)="clearFilters()">Clear filters</button></div>
+        }
+        <p class="fleet-disclaimer">DriveEasy is a portfolio demonstration. Vehicle photos identify the listed make/model, while rates and availability are sample data and are not live rental offers.</p>
+      </section>
+    </div>
+  </div>
+</section>

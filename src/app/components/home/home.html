@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> DRIVE MORE. WORRY LESS.</span>
+      <h1>Find the right car.<br><span>Make every trip easy.</span></h1>
+      <p class="hero-description">Explore the sample fleet, compare daily rates and preview your rental booking in a simple, easy-to-use experience.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-big" routerLink="/cars">Explore our cars <span aria-hidden="true">→</span></a>
+        @if (!auth.isLoggedIn()) {
+          <a class="hero-secondary" routerLink="/register">Create an account</a>
+        } @else {
+          <a class="hero-secondary" routerLink="/rent">Start a booking</a>
+        }
+      </div>
+      <div class="hero-proof"><span class="proof-mark">DE</span><span><strong>A simpler way to plan your drive</strong><small>Browse vehicles and preview your trip cost</small></span></div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Innova_Crysta.jpg?width=1280" alt="Toyota Innova Crysta vehicle photograph" (error)="onImageError($event)" fetchpriority="high">
+      <div class="photo-shade"></div>
+      <div class="hero-photo-caption"><span class="caption-mark">DE</span><span><strong>Toyota Innova Crysta</strong><small>Featured sample vehicle</small></span></div>
+      <div class="floating-rating"><span class="rating-star">✓</span><span><strong>Easy booking</strong><small>Preview sample rental costs</small></span></div>
+    </div>
+  </div>
+  <div class="hero-bottom-line"><span>SELF DRIVE</span><i></i><span>OPTIONAL DRIVER</span><i></i><span>SAMPLE VEHICLES</span></div>
+</section>
+
+<section class="quick-benefits" aria-label="DriveEasy benefits">
+  <div class="benefit-item"><span class="benefit-icon">✓</span><span><strong>Price preview</strong><small>See the estimated total first</small></span></div>
+  <div class="benefit-item"><span class="benefit-icon">▣</span><span><strong>Flexible rentals</strong><small>Self-drive or with a driver</small></span></div>
+  <div class="benefit-item"><span class="benefit-icon">⌖</span><span><strong>Convenient pickup</strong><small>Sample pickup options</small></span></div>
+  <div class="benefit-item"><span class="benefit-icon">↗</span><span><strong>Easy booking</strong><small>Manage trips in one place</small></span></div>
+</section>
+
+<section class="section fleet-preview">
+  <div class="wide">
+    <div class="section-heading-row">
+      <div><span class="section-kicker">CHOOSE YOUR RIDE</span><h2 class="section-title">Find a car for every journey</h2><p class="section-subtitle left">Compare sample vehicles, specifications and daily prices.</p></div>
+      <a class="text-link" routerLink="/cars">View all cars <span>→</span></a>
+    </div>
+    <div class="grid-3">
+      @for (car of popularCars; track car.id) {
+        <article class="car-card home-car-card">
+          <div class="home-car-image"><img class="car-photo" [src]="car.imageUrl || '/assets/car-placeholder.svg'" (error)="onImageError($event)" [alt]="car.name + ' vehicle photograph'" loading="lazy"></div>
+          <div class="car-card-body">
+            <div class="car-top"><span class="car-badge">{{ car.type }}</span><span class="pill green">{{ car.available ? 'Listed' : 'Unavailable' }}</span></div>
+            <h3>{{ car.name }}</h3>
+            <p class="car-meta">{{ car.seats }} seats <span>•</span> {{ car.fuel }} <span>•</span> {{ car.transmission }}</p>
+            <div class="car-price"><span class="amount">₹{{ car.pricePerDay.toLocaleString('en-IN') }}</span><span class="per">/ day</span></div>
+            <a class="btn btn-primary btn-full" routerLink="/cars">View details <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section journey-section">
+  <div class="wide">
+    <div class="journey-heading"><span class="section-kicker">A SIMPLE WAY TO TRAVEL</span><h2 class="section-title">Your next trip, in four easy steps</h2><p class="section-subtitle">A short sample flow from browsing to booking preview.</p></div>
+    <div class="journey-grid">
+      <div class="journey-step"><span class="step-number">01</span><div><h3>Choose your car</h3><p>Browse the fleet and find the right vehicle for your plans.</p></div></div>
+      <div class="journey-step"><span class="step-number">02</span><div><h3>Select your dates</h3><p>Pick a rental period and see the price before confirming.</p></div></div>
+      <div class="journey-step"><span class="step-number">03</span><div><h3>Make it yours</h3><p>Choose self-drive or add a sample driver and pickup option.</p></div></div>
+      <div class="journey-step"><span class="step-number">04</span><div><h3>Review your trip</h3><p>Open your booking history to review or cancel eligible demo bookings.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section why-section">
+  <div class="wide why-layout">
+    <div class="why-copy"><span class="section-kicker">THE DRIVEEASY DIFFERENCE</span><h2>A clearer way to compare rental options.</h2><p>This portfolio demo brings vehicle browsing, date-based price estimates and booking history together in one responsive interface.</p><a class="btn btn-light btn-big" routerLink="/about">Get to know us <span>→</span></a></div>
+    <div class="why-stats"><div><strong>{{ totalCars }}</strong><span>Sample vehicle listings</span></div><div><strong>Instant</strong><span>Sample price preview</span></div><div><strong>Simple</strong><span>Booking history</span></div><div><strong>Responsive</strong><span>Desktop and mobile layouts</span></div></div>
+  </div>
+</section>
+
+<section class="cta"><div class="cta-inner"><span class="section-kicker">READY WHEN YOU ARE</span><h2>Explore your next ride.</h2><p>Compare the sample fleet and preview your booking.</p><a class="btn btn-primary btn-big" routerLink="/cars">Browse available cars <span aria-hidden="true">→</span></a></div></section>

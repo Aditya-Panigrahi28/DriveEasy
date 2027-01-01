@@ -1,0 +1,18 @@
+<section class="auth-page">
+  <div class="auth-layout register-layout">
+    <div class="auth-visual register-visual"><div class="auth-visual-content"><span class="auth-mark">YOUR JOURNEY, YOUR WAY</span><h1>Make room for more road trips.</h1><p>Create your DriveEasy account and keep every booking in one convenient place.</p><div class="auth-visual-note"><span>✦</span> Featured vehicle: Maruti Swift</div></div></div>
+    <div class="auth-box register-box">
+      <a class="auth-back" routerLink="/home">← Back to home</a><span class="form-kicker">GET STARTED</span><h2>Create your account</h2><p class="auth-subtitle">A few details and you are ready to explore.</p>
+      @if (error) { <p class="alert alert-error" role="alert">{{ error }}</p> }
+      @if (message) { <p class="alert alert-success" role="status">{{ message }} <a routerLink="/login">Go to login</a></p> }
+      <form (ngSubmit)="register()">
+        <div class="field"><label for="register-name">Full name</label><input id="register-name" type="text" name="name" [(ngModel)]="name" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="80" required></div>
+        <div class="field"><label for="register-email">Email address</label><input id="register-email" type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" autocomplete="email" required></div>
+        <div class="field"><label for="register-phone">Phone number</label><input id="register-phone" type="tel" name="phone" [(ngModel)]="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="10" required></div>
+        <div class="field-row two"><div class="field"><label for="register-password">Password</label><input id="register-password" type="password" name="password" [(ngModel)]="password" placeholder="At least 10 characters" autocomplete="new-password" minlength="10" maxlength="72" required></div><div class="field"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="Confirm password" autocomplete="new-password" required></div></div>
+        <button type="submit" class="btn btn-primary btn-full auth-submit" [disabled]="loading">{{ loading ? 'Creating account…' : 'Create account' }} <span>→</span></button>
+      </form>
+      <p class="auth-switch">Already have an account? <a routerLink="/login">Log in</a></p><p class="auth-legal">Your password is hashed before it is stored by the DriveEasy server.</p>
+    </div>
+  </div>
+</section>

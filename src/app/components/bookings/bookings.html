@@ -1,0 +1,50 @@
+<section class="bookings-page">
+  <div class="bookings-shell">
+    <div class="bookings-heading-row">
+      <div>
+        <span class="section-kicker">MY BOOKINGS</span>
+        <h1>Your Bookings</h1>
+        <p>View and manage your rental bookings.</p>
+      </div>
+      <div class="bookings-heading-actions">
+        <label class="booking-search"><span class="sr-only">Search bookings</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" name="searchText" [(ngModel)]="searchText" placeholder="Search bookings..."></label>
+        <a class="btn btn-primary" routerLink="/cars">Book a Car <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    @if (message) { <p class="alert alert-success" role="status">{{ message }}</p> }
+    @if (error) { <p class="alert alert-error" role="alert">{{ error }}</p> }
+
+    @if (filteredBookings().length > 0) {
+      <div class="bookings-table-card">
+        <div class="table-topline"><div><strong>{{ filteredBookings().length }} {{ filteredBookings().length === 1 ? 'booking' : 'bookings' }}</strong><span> · Your recent and upcoming trips</span></div><span class="table-demo-label">LOCAL DEMO BOOKINGS</span></div>
+        <div class="responsive-table">
+          <table>
+            <thead><tr><th>Car</th><th>Dates</th><th>Total Price</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (booking of filteredBookings(); track booking.id) {
+                <tr>
+                  <td><div class="booking-vehicle"><img [src]="carImage(booking)" [alt]="booking.carName + ' vehicle'" (error)="onImageError($event)" loading="lazy"><div><strong>{{ booking.carName }}</strong><small>{{ booking.numberOfDays }} {{ booking.numberOfDays === 1 ? 'day' : 'days' }} · {{ booking.pickupType === 'Self Pickup' ? booking.pickupLocation : 'Home delivery' }}</small></div></div></td>
+                  <td><div class="booking-dates"><strong>{{ formatDate(booking.startDate) }}</strong><span>to</span><strong>{{ formatDate(booking.endDate) }}</strong></div></td>
+                  <td><strong class="booking-amount">₹{{ booking.totalAmount.toLocaleString('en-IN') }}</strong></td>
+                  <td><span class="booking-status" [class.confirmed]="booking.status === 'Booked'" [class.completed]="booking.status === 'Completed'" [class.cancelled]="booking.status === 'Cancelled'">{{ displayStatus(booking.status) }}</span>@if (booking.status === 'Cancelled') { <small class="refund-note">Refund estimate: ₹{{ booking.refundAmount.toLocaleString('en-IN') }}</small> }</td>
+                  <td>@if (canCancel(booking)) { <button class="cancel-booking" type="button" (click)="cancelBooking(booking)">Cancel</button> } @else { <span class="no-action">—</span> }</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    } @else {
+      <div class="bookings-empty">
+        @if (bookings.length > 0) {
+          <div class="empty-icon">⌕</div><h2>No matching bookings</h2><p>Try another search term or clear your search.</p><button class="btn btn-light" type="button" (click)="searchText = ''">Clear search</button>
+        } @else {
+          <div class="empty-icon">↗</div><h2>Your trips will appear here</h2><p>You haven't made a booking yet. Browse the sample fleet and reserve a car for your next trip.</p><a class="btn btn-primary" routerLink="/cars">Explore Our Cars <span aria-hidden="true">→</span></a>
+        }
+      </div>
+    }
+
+    <div class="booking-policy-note"><strong>Demo information:</strong> No payment is collected and no real refund is processed. Future bookings can be cancelled using the sample refund policy; amounts shown are estimates only.</div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<section class="about-hero">
+  <div class="wide">
+    <span class="tag">About this project</span>
+    <h1>A simple, customer-first car rental experience.</h1>
+    <p>DriveEasy is a frontend portfolio demo that brings vehicle discovery, rental estimates and booking history into one responsive experience.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wide">
+    <div class="grid-4">
+      <div class="number-card"><strong>8</strong><span>Sample vehicle listings</span></div>
+      <div class="number-card"><strong>2</strong><span>Pickup options</span></div>
+      <div class="number-card"><strong>1</strong><span>Customer account flow</span></div>
+      <div class="number-card"><strong>₹</strong><span>Upfront estimate preview</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-grey">
+  <div class="wide">
+    <div class="two-column">
+      <div>
+        <h2>What this demo includes</h2>
+        <p>Browse a sample collection of Indian-market vehicles, compare their specifications and daily rates, and select a rental period. The estimate updates as you change the vehicle, dates, driver option or pickup preference.</p>
+        <p>Create a local demo customer account to save bookings in your browser and review your booking history.</p>
+      </div>
+      <div>
+        <h2>What this demo does not do</h2>
+        <p>This is not a live rental-company service. It does not verify vehicle inventory, issue real reservations, collect money, process refunds or send email/SMS confirmations.</p>
+        <p>Accounts and bookings are stored in the current browser only. Do not use real personal, identity, driving-licence or payment information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wide">
+    <h2 class="section-title">Explore the experience</h2>
+    <p class="section-subtitle">A straightforward journey from browsing to reviewing a demo booking.</p>
+    <div class="grid-3">
+      @for (service of services; track service.title) {
+        <div class="feature-card"><h3>{{ service.title }}</h3><p>{{ service.text }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+<section class="section section-grey">
+  <div class="wide">
+    <h2 class="section-title">Frequently asked questions</h2>
+    <p class="section-subtitle">Important details about using this portfolio demo.</p>
+    <div class="grid-2">
+      @for (faq of faqs; track faq.question) {
+        <div class="faq-card"><h3>{{ faq.question }}</h3><p>{{ faq.answer }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wide">
+    <div class="contact-panel">
+      <div>
+        <h2>Ready to explore?</h2>
+        <p>Browse the sample vehicles and see how the booking flow works.</p>
+        <a class="btn btn-primary btn-big" routerLink="/cars">Explore vehicles</a>
+      </div>
+      <div class="contact-details">
+        <h3>DriveEasy demo</h3>
+        <p>Angular + TypeScript frontend</p>
+        <p>Sample data stored in browser local storage</p>
+        <p>No real-world rental or payment service</p>
+      </div>
+    </div>
+  </div>
+</section>

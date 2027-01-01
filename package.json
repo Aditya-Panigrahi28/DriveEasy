@@ -1,0 +1,39 @@
+{
+  "name": "driveeasy",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "check": "ng build --configuration production",
+    "test": "node scripts/test-rental-rules.cjs && node scripts/test-services.cjs && node scripts/test-auth-client.cjs && npm --prefix server test",
+    "api:dev": "npm --prefix server run dev",
+    "api:start": "npm --prefix server start",
+    "api:seed-demo": "npm --prefix server run seed:demo",
+    "api:smtp-check": "npm --prefix server run smtp:check",
+    "api:test": "npm --prefix server test",
+    "setup:api": "npm --prefix server install"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "^0.16.3"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "typescript": "~6.0.3"
+  },
+  "description": "Customer-facing Angular car rental booking demo",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0",
+    "npm": ">=10.0.0"
+  }
+}

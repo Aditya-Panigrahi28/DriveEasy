@@ -1,0 +1,22 @@
+<section class="auth-page">
+  <div class="auth-layout">
+    <div class="auth-visual login-visual">
+      <div class="auth-visual-content"><span class="auth-mark">DRIVEEASY</span><h1>Good to see you again.</h1><p>Pick up where you left off. Your next journey is just around the corner.</p><div class="auth-visual-note"><span>✦</span> Featured vehicle: Toyota Innova Crysta</div></div>
+    </div>
+    <div class="auth-box">
+      <a class="auth-back" routerLink="/home">← Back to home</a>
+      <span class="form-kicker">WELCOME BACK</span>
+      <h2>Log in to DriveEasy</h2>
+      <p class="auth-subtitle">Access your account and manage your bookings.</p>
+      @if (error) { <p class="alert alert-error" role="alert">{{ error }}</p> }
+      @if (success) { <p class="alert alert-success" role="status">{{ success }}</p> }
+      <form (ngSubmit)="login()">
+        <div class="field"><label for="login-email">Email address</label><input id="login-email" type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" autocomplete="username" required></div>
+        <div class="field"><label for="login-password">Password</label><div class="password-field"><input id="login-password" [type]="passwordVisible ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="Enter your password" autocomplete="current-password" required [disabled]="loading"><button type="button" class="password-toggle" (click)="togglePasswordVisibility()" [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'">{{ passwordVisible ? 'Hide' : 'Show' }}</button></div><div class="forgot-row"><a routerLink="/forgot-password">Forgot Password?</a></div></div>
+        <button type="submit" class="btn btn-primary btn-full auth-submit" [disabled]="loading">{{ loading ? 'Signing in…' : 'Log in' }} <span>→</span></button>
+      </form>
+      <p class="auth-switch">New to DriveEasy? <a routerLink="/register">Create an account</a></p>
+      <p class="auth-legal">Your password is securely verified by the DriveEasy server.</p>
+    </div>
+  </div>
+</section>
